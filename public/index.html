@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>QLink | Free QR file transfer between phone, tablet, and laptop</title>
+  <meta name="description" content="Send files of any size between devices by scanning a QR code. 100% free, no login, no app install, and no cloud storage." />
+  <meta property="og:title" content="QLink | Free QR file transfer between phone, tablet, and laptop" />
+  <meta property="og:description" content="Scan one QR code to move files of any size directly between your phone, tablet, and laptop." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='600' font-size='18'%3EQ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=2" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link button-sm">Skip to content</a>
+
+  <!-- FLOATING NAVIGATION -->
+  <header class="nav-wrapper">
+    <nav class="floating-nav" aria-label="Primary navigation">
+      <a href="#top" class="nav-brand title-3" aria-current="page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+            <path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48Zm0,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48Zm-56,72a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v24A8,8,0,0,1,144,176Zm64-16H184v48a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16Zm0,48h-8a8,8,0,0,1,0-16h8a8,8,0,0,1,0,16Z"/>
+          </svg>
+        </span>
+        <span>QLink</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#benefits" class="nav-link title-4">Benefits</a></li>
+        <li><a href="#how-it-works" class="nav-link title-4">How it works</a></li>
+        <li><a href="#faq" class="nav-link title-4">FAQ</a></li>
+      </ul>
+
+      <a href="#transfer-tool" class="btn btn-primary button-sm nav-cta">Start free transfer</a>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span class="menu-line menu-line-top"></span>
+        <span class="menu-line menu-line-bottom"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- FULL HEIGHT MOBILE DRAWER -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-drawer-links">
+      <li class="mobile-drawer-item"><a href="#benefits" class="mobile-drawer-link heading-4">Benefits</a></li>
+      <li class="mobile-drawer-item"><a href="#how-it-works" class="mobile-drawer-link heading-4">How it works</a></li>
+      <li class="mobile-drawer-item"><a href="#faq" class="mobile-drawer-link heading-4">FAQ</a></li>
+      <li class="mobile-drawer-item">
+        <a href="#transfer-tool" class="btn btn-primary button-md mobile-drawer-link">Start free transfer</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    <!-- SECTION 1: HERO -->
+    <section id="top" class="hero-section">
+      <div class="hero-copy">
+        <h1 class="heading-1 hero-heading">
+          Send any file between devices<br />
+          without logging in
+        </h1>
+
+        <p class="body-3 hero-subheadline">
+          Scan one QR code to move assignments, videos, and folders directly between your phone, tablet, and laptop. Free forever, with no file size caps and no cloud storage.
+        </p>
+
+        <div class="hero-cta-wrap">
+          <a href="#transfer-tool" class="btn btn-primary button-md">
+            Start free transfer
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/>
+            </svg>
+          </a>
+        </div>
+
+        <p class="caption-2 hero-proof">
+          <span class="proof-dot" aria-hidden="true"></span>
+          <span>Direct browser transfer with zero accounts and zero cloud storage.</span>
+        </p>
+      </div>
+
+      <!-- HERO VISUAL: LIVE INTERACTIVE TRANSFER TOOL -->
+      <div id="transfer-tool" class="hero-visual">
+        <div class="transfer-shell">
+          <!-- PAIRING STATE -->
+          <div id="pairing-view" class="transfer-card">
+            <div class="pairing-layout">
+              <div class="qr-column">
+                <div id="qr-box" class="qr-frame" aria-live="polite">
+                  <div class="qr-skeleton" aria-label="Loading QR code">
+                    <span class="qr-skeleton-block"></span>
+                    <span class="qr-skeleton-block"></span>
+                    <span class="qr-skeleton-block"></span>
+                    <span class="qr-skeleton-block"></span>
+                    <span class="qr-skeleton-block"></span>
+                    <span class="qr-skeleton-block"></span>
+                    <span class="qr-skeleton-block"></span>
+                    <span class="qr-skeleton-block"></span>
+                    <span class="qr-skeleton-block"></span>
+                  </div>
+                </div>
+                <div class="pairing-status caption-2">
+                  <span class="proof-dot" aria-hidden="true"></span>
+                  <span id="pairing-status">Waiting for second device</span>
+                </div>
+              </div>
+
+              <div class="controls-column">
+                <div class="mode-switcher" role="tablist" aria-label="Pairing method">
+                  <button class="mode-btn button-sm active" data-mode="scan" type="button" role="tab" aria-selected="true">Scan</button>
+                  <button class="mode-btn button-sm" data-mode="manual" type="button" role="tab" aria-selected="false">Manual</button>
+                  <button class="mode-btn button-sm" data-mode="invite" type="button" role="tab" aria-selected="false">Invite</button>
+                </div>
+
+                <!-- Mode: Scan -->
+                <div id="mode-scan" class="mode-panel">
+                  <h2 class="title-2">Scan with your phone camera</h2>
+                  <p class="body-6" style="color: var(--text-secondary);">
+                    Open your camera app and point it at the QR code. Both devices pair directly inside the browser with no app install.
+                  </p>
+                </div>
+
+                <!-- Mode: Manual -->
+                <div id="mode-manual" class="mode-panel hidden">
+                  <span class="caption-3" style="color: var(--text-tertiary);">Your 6 character code</span>
+                  <code id="room-code" class="code-display heading-5 mono">------</code>
+                  <form id="join-form" class="join-form" autocomplete="off">
+                    <input
+                      id="join-input"
+                      class="text-input join-code-input body-5"
+                      type="text"
+                      maxlength="6"
+                      placeholder="Enter code"
+                      aria-label="Enter 6 character pairing code"
+                    />
+                    <button type="submit" class="btn btn-primary button-sm">Connect</button>
+                  </form>
+                  <p id="join-error" class="error-inline caption-2" role="alert"></p>
+                </div>
+
+                <!-- Mode: Invite -->
+                <div id="mode-invite" class="mode-panel hidden">
+                  <h2 class="title-2">Share encrypted link</h2>
+                  <p class="body-6" style="color: var(--text-secondary);">
+                    Copy a private session link to open on another laptop or tablet. The encryption key never leaves your browser.
+                  </p>
+                  <button id="copy-link-btn" class="btn btn-primary button-sm full-width" type="button">
+                    Copy encrypted link
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONNECTED WORKSPACE STATE -->
+          <div id="workspace-view" class="transfer-card hidden">
+            <div class="workspace-header">
+              <div>
+                <div class="title-2">Connected to <span id="peer-name">Device</span></div>
+                <div class="conn-meta caption-2">
+                  Safety code <strong id="safety-code" class="mono">----</strong>
+                  <span> · </span>
+                  Session ends in <strong id="timer-display" class="mono">15:00</strong>
+                </div>
+              </div>
+              <button id="wipe-btn" class="btn btn-danger button-sm" type="button">Disconnect and wipe</button>
+            </div>
+
+            <div id="dropzone" class="dropzone" tabindex="0">
+              <input id="file-input" type="file" class="hidden" />
+              <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/>
+              </svg>
+              <p class="body-4">Drop any file here or click to browse</p>
+              <span class="caption-2" style="color: var(--text-secondary);">Direct transfer with no size cap and no cloud storage</span>
+            </div>
+
+            <div id="transfer-progress" class="progress-wrap hidden">
+              <div class="progress-meta caption-2">
+                <span id="progress-label">Transferring file</span>
+                <span id="progress-pct" class="mono">0%</span>
+              </div>
+              <div class="progress-bar"><div id="progress-fill"></div></div>
+            </div>
+
+            <div class="feed-section">
+              <div class="caption-3" style="color: var(--text-tertiary);">Session files</div>
+              <div id="feed-list" class="feed-list">
+                <div class="empty-feed body-6">No files transferred yet. Drop a file above to send it directly.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2A: PROBLEM TO SOLUTION -->
+    <section id="problem-solution" class="page-section scroll-reveal">
+      <div class="section-header">
+        <span class="caption-3 section-eyebrow">The problem</span>
+        <h2 class="heading-3 section-title">
+          Why sending one file still takes five steps
+        </h2>
+        <p class="body-3 section-lead">
+          Logging into WhatsApp Web or email on a college lab computer slows you down and leaves your personal messages open to the next person.
+        </p>
+      </div>
+
+      <div class="comparison-grid">
+        <article class="compare-card compare-card-muted">
+          <div class="compare-card-head">
+            <span class="icon-badge icon-badge-muted" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/>
+              </svg>
+            </span>
+            <h3 class="title-2">The usual way</h3>
+          </div>
+          <ul class="compare-list">
+            <li class="body-5">Type your password on a shared lab PC or print shop desktop.</li>
+            <li class="body-5">Wait for cloud uploads or hit 25 MB email attachment limits.</li>
+            <li class="body-5">Watch messaging apps compress your photos and videos.</li>
+            <li class="body-5">Risk forgetting to log out before leaving the computer.</li>
+          </ul>
+        </article>
+
+        <article class="compare-card compare-card-active">
+          <div class="compare-card-head">
+            <span class="icon-badge icon-badge-dark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/>
+              </svg>
+            </span>
+            <h3 class="title-2">With QLink</h3>
+          </div>
+          <ul class="compare-list">
+            <li class="body-5">Scan one QR code and stay completely signed out everywhere.</li>
+            <li class="body-5">Stream files of any size straight to the other screen.</li>
+            <li class="body-5">Keep original resolution on every photo, PDF, and video.</li>
+            <li class="body-5">Close the browser tab and every trace disappears.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2B: BENEFITS -->
+    <section id="benefits" class="page-section scroll-reveal">
+      <div class="section-header">
+        <span class="caption-3 section-eyebrow">Benefits</span>
+        <h2 class="heading-3 section-title">
+          Built for fast transfers on any campus or desk
+        </h2>
+      </div>
+
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <span class="icon-badge icon-badge-subtle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+              <path d="M248,128a56,56,0,0,1-95.6,39.6l-.33-.35L92.12,99.55a40,40,0,1,0,0,56.9l8.52-9.62a8,8,0,1,1,12,10.61l-8.69,9.81-.33.35a56,56,0,1,1,0-79.2l.33.35,59.95,67.7a40,40,0,1,0,0-56.9l-8.52,9.62a8,8,0,1,1-12-10.61l8.69-9.81.33-.35A56,56,0,0,1,248,128Z"/>
+            </svg>
+          </span>
+          <h3 class="title-2">No file size caps</h3>
+          <p class="body-5 benefit-copy">
+            Move a 4 GB video project or a full semester folder directly from phone to laptop without hitting upload limits.
+          </p>
+        </article>
+
+        <article class="benefit-card">
+          <span class="icon-badge icon-badge-subtle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+              <path d="M240,128a15.79,15.79,0,0,1-10.5,15l-63.44,23.07L143,229.5a16,16,0,0,1-30,0L89.94,166.06,26.5,143a16,16,0,0,1,0-30L89.94,89.94,113,26.5a16,16,0,0,1,30,0l23.07,63.44L229.5,113A15.79,15.79,0,0,1,240,128Z"/>
+            </svg>
+          </span>
+          <h3 class="title-2">Original quality every time</h3>
+          <p class="body-5 benefit-copy">
+            Photos, PDFs, and raw recordings arrive untouched, with zero compression or format changes.
+          </p>
+        </article>
+
+        <article class="benefit-card">
+          <span class="icon-badge icon-badge-subtle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+              <path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.27,47,25.53a8,8,0,0,0,4.2,0c1-.26,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112V56H208Zm-34.34-21.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L120,132.69l42.34-42.35A8,8,0,0,1,173.66,90.34Z"/>
+            </svg>
+          </span>
+          <h3 class="title-2">Safe on shared computers</h3>
+          <p class="body-5 benefit-copy">
+            Transfer files on college lab PCs or print shop desktops without typing your WhatsApp or Google password.
+          </p>
+        </article>
+
+        <article class="benefit-card">
+          <span class="icon-badge icon-badge-subtle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+              <path d="M224,72H208V64a24,24,0,0,0-24-24H40A24,24,0,0,0,16,64v96a24,24,0,0,0,24,24H152v16a16,16,0,0,0,16,16h56a16,16,0,0,0,16-16V88A16,16,0,0,0,224,72ZM40,168a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8v8H168a16,16,0,0,0-16,16v80Zm184,32H168V88h56ZM136,208a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h40A8,8,0,0,1,136,208Z"/>
+            </svg>
+          </span>
+          <h3 class="title-2">Works on every screen</h3>
+          <p class="body-5 benefit-copy">
+            Open QLink in any browser on Android, iOS, Windows, macOS, or Linux with nothing to download or install.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2C: MANDATORY SCROLL TAGLINE REVEAL -->
+    <section id="tagline-reveal" class="tagline-section">
+      <p class="heading-2 tagline-text" data-tagline-reveal>
+        Your files move straight between your screens.<br />
+        No accounts. No size limits. No cloud trail.
+      </p>
+    </section>
+
+    <!-- SECTION 3A: HOW IT WORKS -->
+    <section id="how-it-works" class="page-section scroll-reveal">
+      <div class="section-header">
+        <span class="caption-3 section-eyebrow">How it works</span>
+        <h2 class="heading-3 section-title">
+          Three steps from scan to save
+        </h2>
+        <p class="body-3 section-lead">
+          No account creation, no app store downloads, and no waiting for cloud uploads to finish.
+        </p>
+      </div>
+
+      <ol class="steps-grid">
+        <li class="step-card">
+          <div class="step-top">
+            <span class="step-number caption-3 mono">01</span>
+            <span class="icon-badge icon-badge-subtle" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M232,168h-8V72a24,24,0,0,0-24-24H56A24,24,0,0,0,32,72v96H24a8,8,0,0,0-8,8v16a24,24,0,0,0,24,24H216a24,24,0,0,0,24-24V176A8,8,0,0,0,232,168ZM48,72a8,8,0,0,1,8-8H200a8,8,0,0,1,8,8v96H48ZM224,192a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8v-8H224ZM152,88a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,88Z"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="title-2">Open QLink on your computer</h3>
+          <p class="body-5 step-copy">
+            A fresh QR code and a 6 character pairing code appear right away in your browser.
+          </p>
+        </li>
+
+        <li class="step-card">
+          <div class="step-top">
+            <span class="step-number caption-3 mono">02</span>
+            <span class="icon-badge icon-badge-subtle" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16Zm8,200a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8ZM140,60a12,12,0,1,1-12-12A12,12,0,0,1,140,60Z"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="title-2">Scan with your phone camera</h3>
+          <p class="body-5 step-copy">
+            Tap the link to open a direct, encrypted browser connection between both devices.
+          </p>
+        </li>
+
+        <li class="step-card">
+          <div class="step-top">
+            <span class="step-number caption-3 mono">03</span>
+            <span class="icon-badge icon-badge-subtle" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="title-2">Drop your files and close the tab</h3>
+          <p class="body-5 step-copy">
+            Transfers stream straight from device to device, and closing the tab wipes the session.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SECTION 3B: CASE STUDY -->
+    <section id="proof" class="page-section scroll-reveal">
+      <div class="section-header">
+        <span class="caption-3 section-eyebrow">In practice</span>
+        <h2 class="heading-3 section-title">
+          Built for real campus deadlines
+        </h2>
+      </div>
+
+      <article class="case-study-shell">
+        <div class="case-study-card">
+          <div class="case-study-main">
+            <span class="caption-3 case-tag">Example scenario</span>
+            <h3 class="heading-5">
+              Moving a 2.4 GB lab project from phone to a shared department PC
+            </h3>
+            <p class="body-3 case-copy">
+              Five minutes before a project presentation, you have a raw hardware demo video and your slide deck on your phone. The seminar hall computer is shared by sixty students, so signing into WhatsApp Web or Google Drive is slow and risky.
+            </p>
+            <p class="body-3 case-copy">
+              With QLink, you open the site on the seminar PC, scan the QR code with your phone camera, and drop both files directly into the browser. Everything saves at full quality, and closing the tab leaves zero accounts behind.
+            </p>
+          </div>
+
+          <div class="case-study-metrics">
+            <div class="metric-box">
+              <span class="heading-4 mono">0</span>
+              <span class="caption-2 metric-label">Accounts signed in on the shared PC</span>
+            </div>
+            <div class="metric-box">
+              <span class="heading-4 mono">100%</span>
+              <span class="caption-2 metric-label">Original video and slide quality kept</span>
+            </div>
+            <div class="metric-box">
+              <span class="heading-4 mono">0 KB</span>
+              <span class="caption-2 metric-label">Left behind in cloud storage</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 4: FAQ (AEO READY) -->
+    <section id="faq" class="page-section scroll-reveal">
+      <div class="section-header">
+        <span class="caption-3 section-eyebrow">FAQ</span>
+        <h2 class="heading-3 section-title">
+          Common questions answered plainly
+        </h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-summary title-3">
+            <span>Is QLink really 100% free?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+            </span>
+          </summary>
+          <p class="body-5 faq-answer">
+            Yes. There are no paid tiers, no daily transfer limits, and no account required.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary title-3">
+            <span>Is there a maximum file size limit?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+            </span>
+          </summary>
+          <p class="body-5 faq-answer">
+            No. Because files stream directly from one device to the other instead of uploading to a cloud server, you can send files of any size.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary title-3">
+            <span>Do I need to install an app on my phone or laptop?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+            </span>
+          </summary>
+          <p class="body-5 faq-answer">
+            No. QLink runs completely inside your web browser on phones, tablets, and laptops.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary title-3">
+            <span>Are my files stored on a server or in the cloud?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+            </span>
+          </summary>
+          <p class="body-5 faq-answer">
+            Never. Your files travel directly between your two paired devices and vanish the moment you close the tab.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary title-3">
+            <span>Is it safe to use on a college lab or library computer?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+            </span>
+          </summary>
+          <p class="body-5 faq-answer">
+            Yes. You never log into WhatsApp, email, or Drive, so you cannot accidentally leave your personal account signed in.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary title-3">
+            <span>Does QLink compress my photos or videos?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+            </span>
+          </summary>
+          <p class="body-5 faq-answer">
+            No. Every file arrives in its exact original resolution and format.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary title-3">
+            <span>What if my phone camera cannot scan the QR code?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+            </span>
+          </summary>
+          <p class="body-5 faq-answer">
+            Switch to the manual tab and type the 6 character pairing code shown on the other screen.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary title-3">
+            <span>Do both devices need to be on the same WiFi network?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+            </span>
+          </summary>
+          <p class="body-5 faq-answer">
+            No. QLink works over different networks, including college WiFi to mobile data.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 5: RISK REVERSAL & FINAL CTA -->
+    <section id="final-cta" class="page-section scroll-reveal">
+      <div class="cta-shell">
+        <div class="cta-card">
+          <span class="caption-3 section-eyebrow">100% free forever</span>
+          <h2 class="heading-3 cta-heading">
+            Move your next file in seconds
+          </h2>
+          <p class="body-3 cta-sub">
+            No account, no credit card, and no cloud uploads. Close the tab whenever you finish and everything vanishes.
+          </p>
+          <div class="cta-actions">
+            <a href="#transfer-tool" class="btn btn-primary button-md">
+              Start free transfer
+              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/>
+              </svg>
+            </a>
+          </div>
+          <ul class="guarantee-row caption-2">
+            <li>Zero login required</li>
+            <li>No file size caps</li>
+            <li>Direct encrypted transfer</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="nav-brand title-3">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor">
+              <path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48Zm0,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48Zm-56,72a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v24A8,8,0,0,1,144,176Zm64-16H184v48a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16Zm0,48h-8a8,8,0,0,1,0-16h8a8,8,0,0,1,0,16Z"/>
+            </svg>
+          </span>
+          <span>QLink</span>
+        </a>
+        <p class="caption-2 footer-note">
+          Direct browser file transfer with zero cloud storage.
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#benefits" class="footer-link caption-2">Benefits</a>
+        <a href="#how-it-works" class="footer-link caption-2">How it works</a>
+        <a href="#faq" class="footer-link caption-2">FAQ</a>
+        <a href="/privacy" class="footer-link caption-2">Privacy policy</a>
+        <a href="/terms" class="footer-link caption-2">Terms of use</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- AEO FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is QLink really 100% free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. There are no paid tiers, no daily transfer limits, and no account required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a maximum file size limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Because files stream directly from one device to the other instead of uploading to a cloud server, you can send files of any size."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to install an app on my phone or laptop?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. QLink runs completely inside your web browser on phones, tablets, and laptops."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my files stored on a server or in the cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. Your files travel directly between your two paired devices and vanish the moment you close the tab."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to use on a college lab or library computer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You never log into WhatsApp, email, or Drive, so you cannot accidentally leave your personal account signed in."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does QLink compress my photos or videos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Every file arrives in its exact original resolution and format."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my phone camera cannot scan the QR code?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Switch to the manual tab and type the 6 character pairing code shown on the other screen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do both devices need to be on the same WiFi network?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. QLink works over different networks, including college WiFi to mobile data."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <div id="toast" class="toast caption-1 hidden" role="status"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="/nav.js"></script>
+  <script src="/motion.js?v=2"></script>
+  <script src="/app.js?v=3"></script>
+</body>
+</html>
