@@ -137,6 +137,8 @@
     }
   }
 
+    let signalChain = Promise.resolve();
+
   async function setupPeerConnection(initiator) {
     const iceServers = await fetchIceServers();
     pc = new RTCPeerConnection({ iceServers });
@@ -147,8 +149,14 @@
       }
     };
 
+    pc.oniceconnectionstatechange = () => {
+      console.log('ICE state:', pc && pc.iceConnectionState);
+      if (pc) setJoinStatus(`Connecting... (${pc.iceConnectionState})`);
+    };
+
     pc.onconnectionstatechange = () => {
-      if (['failed', 'disconnected', 'closed'].includes(pc.connectionState)) {
+      console.log('Connection state:', pc && pc.connectionState);
+      if (pc && ['failed', 'closed'].includes(pc.connectionState)) {
         handleSessionEnd('Connection closed.');
       }
     };
@@ -167,6 +175,44 @@
     }
   }
 
+  async function handleSignal(msg) {
+    if (msg.type === 'ecdh-pub') {
+      if (!ecdhKeyPair) {
+        ecdhKeyPair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+        const pubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', ecdhKeyPair.publicKey));
+        socket.emit('signal', { type: 'ecdh-pub', key: toBase64Url(pubRaw) });
+      }
+      const peerPub = await crypto.subtle.importKey(
+        'raw',
+        fromBase64Url(msg.key),
+        { name: 'ECDH', namedCurve: 'P-256' },
+        false,
+        []
+      );
+      aesKey = await crypto.subtle.deriveKey(
+        { name: 'ECDH', public: peerPub },
+        ecdhKeyPair.privateKey,
+        { name: 'AES-GCM', length: 256 },
+        true,
+        ['encrypt', 'decrypt']
+      );
+      if (isHost) await setupPeerConnection(true);
+    } else if (msg.type === 'sdp') {
+      if (!pc) await setupPeerConnection(false);
+      await pc.setRemoteDescription(new RTCSessionDescription(msg.description));
+      if (msg.description.type === 'offer') {
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        socket.emit('signal', { type: 'sdp', description: pc.localDescription });
+      }
+    } else if (msg.type === 'ice' && pc) {
+      try {
+        await pc.addIceCandidate(new RTCIceCandidate(msg.candidate));
+      } catch (err) {
+        console.warn('ICE candidate failed:', err);
+      }
+    }
+  }
   function bindDataChannel(channel) {
     channel.binaryType = 'arraybuffer';
     channel.bufferedAmountLowThreshold = 64 * 1024;
@@ -404,41 +450,10 @@
       }
     });
 
-    socket.on('signal', async (msg) => {
-      if (msg.type === 'ecdh-pub') {
-        if (!ecdhKeyPair) {
-          ecdhKeyPair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
-          const pubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', ecdhKeyPair.publicKey));
-          socket.emit('signal', { type: 'ecdh-pub', key: toBase64Url(pubRaw) });
-        }
-        const peerPub = await crypto.subtle.importKey(
-          'raw',
-          fromBase64Url(msg.key),
-          { name: 'ECDH', namedCurve: 'P-256' },
-          false,
-          []
-        );
-        aesKey = await crypto.subtle.deriveKey(
-          { name: 'ECDH', public: peerPub },
-          ecdhKeyPair.privateKey,
-          { name: 'AES-GCM', length: 256 },
-          true,
-          ['encrypt', 'decrypt']
-        );
-        if (isHost) await setupPeerConnection(true);
-      } else if (msg.type === 'sdp') {
-        if (!pc) await setupPeerConnection(false);
-        await pc.setRemoteDescription(new RTCSessionDescription(msg.description));
-        if (msg.description.type === 'offer') {
-          const answer = await pc.createAnswer();
-          await pc.setLocalDescription(answer);
-          socket.emit('signal', { type: 'sdp', description: pc.localDescription });
-        }
-      } else if (msg.type === 'ice' && pc) {
-        try {
-          await pc.addIceCandidate(new RTCIceCandidate(msg.candidate));
-        } catch {}
-      }
+       socket.on('signal', (msg) => {
+      signalChain = signalChain
+        .then(() => handleSignal(msg))
+        .catch((err) => console.error('Signal error:', err));
     });
 
     socket.on('session-ended', ({ reason, roomId }) => {
