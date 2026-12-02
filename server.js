@@ -8,7 +8,7 @@ const { Server } = require('socket.io');
 
 const PORT = process.env.PORT || 3000;
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
-const SESSION_TTL_MS = 15 * 60 * 1000; // 15-minute hard cap
+const SESSION_TTL_MS = 15 * 60 * 1000;
 const MAX_ROOMS = 5000;
 
 const app = express();
@@ -16,7 +16,6 @@ const server = http.createServer(app);
 
 app.set('trust proxy', 1);
 
-// 1. Security Headers (Allows Geist Fonts + QRCode CDNs)
 app.use(helmet({
   referrerPolicy: { policy: 'no-referrer' },
   contentSecurityPolicy: {
@@ -31,26 +30,23 @@ app.use(helmet({
       frameAncestors: ["'none'"],
       baseUri: ["'self'"],
       formAction: ["'self'"],
-      upgradeInsecureRequests: null   // FIX: stops forced HTTPS upgrade on HTTP/localhost
+      upgradeInsecureRequests: null
     }
   }
 }));
 
-// 2. HTTP Rate Limiting
 app.use(rateLimit({
   windowMs: 60 * 1000,
-  limit: 120,
+  limit: 300,
   standardHeaders: 'draft-8',
   legacyHeaders: false
 }));
 
-// Serve hardened frontend
 app.use(express.static(path.join(__dirname, 'public'), {
   etag: true,
-  maxAge: 5 * 60 * 1000 // 5 minutes
+  maxAge: '5m'
 }));
 
-// 3. Short-Lived ICE / TURN Server Endpoint
 const iceLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20 });
 app.get('/api/ice-servers', iceLimiter, async (req, res) => {
   const defaultIce = [
@@ -85,7 +81,6 @@ app.get('/api/ice-servers', iceLimiter, async (req, res) => {
   }
 });
 
-// 4. Clean Legal Routes & Custom 404
 app.get('/privacy', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'privacy.html'));
 });
@@ -98,7 +93,6 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
 });
 
-// 5. Socket.IO Signaling Server (Ephemeral In-Memory Only)
 const io = new Server(server, {
   cors: {
     origin: ALLOWED_ORIGIN === '*' ? true : ALLOWED_ORIGIN.split(','),
@@ -161,62 +155,72 @@ io.on('connection', (socket) => {
 
   socket.on('create-room', (cb) => {
     if (typeof cb !== 'function') return;
-    if (rooms.size >= MAX_ROOMS) {
-      return cb({ error: 'Server busy. Please try again in a moment.' });
+    try {
+      if (rooms.size >= MAX_ROOMS) {
+        return cb({ error: 'Server busy. Please try again in a moment.' });
+      }
+      if (activeRoomId) destroyRoom(activeRoomId, 'replaced', socket.id);
+
+      let roomId;
+      do {
+        roomId = generateRoomCode();
+      } while (rooms.has(roomId));
+
+      const timer = setTimeout(() => destroyRoom(roomId, 'expired'), SESSION_TTL_MS);
+      rooms.set(roomId, {
+        host: socket.id,
+        guest: null,
+        locked: false,
+        createdAt: Date.now(),
+        timer
+      });
+
+      activeRoomId = roomId;
+      socket.join(roomId);
+      cb({ roomId, expiresInMs: SESSION_TTL_MS });
+    } catch (err) {
+      console.error('create-room error:', err);
+      cb({ error: 'Server error while creating the session.' });
     }
-    if (activeRoomId) destroyRoom(activeRoomId, 'replaced', socket.id);
-
-    let roomId;
-    do {
-      roomId = generateRoomCode();
-    } while (rooms.has(roomId));
-
-    const timer = setTimeout(() => destroyRoom(roomId, 'expired'), SESSION_TTL_MS);
-    rooms.set(roomId, {
-      host: socket.id,
-      guest: null,
-      locked: false,
-      createdAt: Date.now(),
-      timer
-    });
-
-    activeRoomId = roomId;
-    socket.join(roomId);
-    cb({ roomId, expiresInMs: SESSION_TTL_MS });
   });
 
-  socket.on('join-room', ({ roomId, deviceLabel, hasKey }, cb) => {   // FIX: added hasKey
+  socket.on('join-room', ({ roomId, deviceLabel, hasKey } = {}, cb) => {
     if (typeof cb !== 'function') return;
-    if (!checkJoinRateLimit(clientIp)) {
-      return cb({ error: 'Too many join attempts. Wait 1 minute.' });
-    }
+    try {
+      if (!checkJoinRateLimit(clientIp)) {
+        return cb({ error: 'Too many join attempts. Wait 1 minute.' });
+      }
 
-    const cleanCode = String(roomId || '').trim().toUpperCase();
-    if (!isValidRoomCode(cleanCode)) {
-      return cb({ error: 'Invalid 6-character code.' });
-    }
+      const cleanCode = String(roomId || '').trim().toUpperCase();
+      if (!isValidRoomCode(cleanCode)) {
+        return cb({ error: 'Invalid 6-character code.' });
+      }
 
-    const room = rooms.get(cleanCode);
-    if (!room) {
-      return cb({ error: 'Session not found or expired.' });
-    }
-    if (room.locked || room.guest) {
-      return cb({ error: 'Session is already paired and locked.' });
-    }
-    if (room.host === socket.id) {
-      return cb({ error: 'Cannot pair a device with itself.' });
-    }
+      const room = rooms.get(cleanCode);
+      if (!room) {
+        return cb({ error: 'Session not found or expired.' });
+      }
+      if (room.locked || room.guest) {
+        return cb({ error: 'Session is already paired and locked.' });
+      }
+      if (room.host === socket.id) {
+        return cb({ error: 'Cannot pair a device with itself.' });
+      }
 
-    room.guest = socket.id;
-    room.locked = true;
-    activeRoomId = cleanCode;
-    socket.join(cleanCode);
+      room.guest = socket.id;
+      room.locked = true;
+      activeRoomId = cleanCode;
+      socket.join(cleanCode);
 
-    const safeLabel = String(deviceLabel || 'Remote Device').slice(0, 40);
-    const remainingMs = Math.max(0, SESSION_TTL_MS - (Date.now() - room.createdAt));
+      const safeLabel = String(deviceLabel || 'Remote Device').slice(0, 40);
+      const remainingMs = Math.max(0, SESSION_TTL_MS - (Date.now() - room.createdAt));
 
-    socket.to(cleanCode).emit('peer-joined', { deviceLabel: safeLabel, hasKey: !!hasKey });   // FIX
-    cb({ ok: true, remainingMs });
+      socket.to(cleanCode).emit('peer-joined', { deviceLabel: safeLabel, hasKey: !!hasKey });
+      cb({ ok: true, remainingMs });
+    } catch (err) {
+      console.error('join-room error:', err);
+      cb({ error: 'Server error while joining.' });
+    }
   });
 
   socket.on('signal', (payload) => {
@@ -240,6 +244,9 @@ io.on('connection', (socket) => {
     }
   });
 });
+
+process.on('uncaughtException', (err) => console.error('Uncaught exception:', err));
+process.on('unhandledRejection', (err) => console.error('Unhandled rejection:', err));
 
 server.listen(PORT, () => {
   console.log(`QLink server running on port ${PORT}`);
