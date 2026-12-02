@@ -22,7 +22,11 @@
     progressPct: document.getElementById('progress-pct'),
     progressFill: document.getElementById('progress-fill'),
     feedList: document.getElementById('feed-list'),
-    toast: document.getElementById('toast')
+    toast: document.getElementById('toast'),
+    passwordForm: document.getElementById('password-form'),
+    passwordInput: document.getElementById('password-input'),
+    textForm: document.getElementById('text-form'),
+    textInput: document.getElementById('text-input'),
   };
 
   const CHUNK_SIZE = 64 * 1024;
@@ -194,6 +198,10 @@
           addFileFeedItem(incomingFile.name, incomingFile.size, blob, true);
           incomingFile = null;
           el.progressWrap.classList.add('hidden');
+        } else if (msg.kind === 'text') {
+          const variant = msg.variant === 'password' ? 'password' : 'text';
+          addTextFeedItem(variant, String(msg.value || '').slice(0, 10000), true);
+          toast(variant === 'password' ? 'Password received' : 'Text received');
         }
       } else if (typeByte === FRAME_FILE_CHUNK && incomingFile) {
         incomingFile.chunks.push(plainBytes);
@@ -272,7 +280,71 @@
 
     el.feedList.prepend(item);
   }
+    async function sendText(variant, value) {
+    if (!dc || dc.readyState !== 'open' || !aesKey) return toast('Not connected yet.');
+    if (!value) return;
+    await sendJson({ kind: 'text', variant, value });
+    addTextFeedItem(variant, value, false);
+    toast(variant === 'password' ? 'Password sent.' : 'Text sent.');
+  }
 
+  function addTextFeedItem(variant, value, incoming) {
+    const empty = el.feedList.querySelector('.empty-feed');
+    if (empty) empty.remove();
+
+    const isPassword = variant === 'password';
+    let revealed = !isPassword;
+
+    const item = document.createElement('div');
+    item.className = 'feed-item';
+
+    const info = document.createElement('div');
+    info.className = 'feed-main';
+    const title = document.createElement('div');
+    title.className = 'caption-3';
+    title.style.color = 'var(--text-tertiary)';
+    title.textContent = `${incoming ? 'Received' : 'Sent'} · ${isPassword ? 'Password' : 'Text'}`;
+    const body = document.createElement('div');
+    body.className = 'feed-value body-5';
+    const render = () => {
+      body.textContent = revealed ? value : '•'.repeat(Math.min(value.length, 12));
+    };
+    render();
+    info.append(title, body);
+
+    const actions = document.createElement('div');
+    actions.className = 'feed-actions';
+
+    if (isPassword) {
+      const showBtn = document.createElement('button');
+      showBtn.type = 'button';
+      showBtn.className = 'btn btn-secondary button-sm';
+      showBtn.textContent = 'Show';
+      showBtn.addEventListener('click', () => {
+        revealed = !revealed;
+        showBtn.textContent = revealed ? 'Hide' : 'Show';
+        render();
+      });
+      actions.appendChild(showBtn);
+    }
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn btn-primary button-sm';
+    copyBtn.textContent = 'Copy';
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        toast('Copied.');
+      } catch {
+        toast('Copy failed. Select the text manually.');
+      }
+    });
+    actions.appendChild(copyBtn);
+
+    item.append(info, actions);
+    el.feedList.prepend(item);
+  }
   function startCountdown() {
     clearInterval(countdownTimer);
     countdownTimer = setInterval(() => {
@@ -522,4 +594,41 @@
   });
 
   initSocket();
+    // Send tabs (Password / Text / File)
+  const sendTabs = document.querySelectorAll('.send-tab');
+  const sendPanels = {
+    password: document.getElementById('send-password'),
+    text: document.getElementById('send-text'),
+    file: document.getElementById('send-file')
+  };
+
+  sendTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      sendTabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      Object.entries(sendPanels).forEach(([key, panel]) => {
+        panel.classList.toggle('hidden', key !== tab.dataset.send);
+      });
+    });
+  });
+
+  el.passwordForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const value = el.passwordInput.value;
+    if (!value) return;
+    await sendText('password', value);
+    el.passwordInput.value = '';
+  });
+
+  el.textForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const value = el.textInput.value.trim();
+    if (!value) return;
+    await sendText('text', value);
+    el.textInput.value = '';
+  });
 })();

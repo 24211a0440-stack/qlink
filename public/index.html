@@ -173,14 +173,36 @@
               <button id="wipe-btn" class="btn btn-danger button-sm" type="button">Disconnect and wipe</button>
             </div>
 
-            <div id="dropzone" class="dropzone" tabindex="0">
-              <input id="file-input" type="file" class="hidden" />
-              <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-                <path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/>
-              </svg>
-              <p class="body-4">Drop any file here or click to browse</p>
-              <span class="caption-2" style="color: var(--text-secondary);">Direct transfer with no size cap and no cloud storage</span>
-            </div>
+<div class="send-tabs" role="tablist" aria-label="What to send">
+  <button class="send-tab button-sm active" data-send="password" type="button" role="tab" aria-selected="true">Password</button>
+  <button class="send-tab button-sm" data-send="text" type="button" role="tab" aria-selected="false">Text</button>
+  <button class="send-tab button-sm" data-send="file" type="button" role="tab" aria-selected="false">File</button>
+</div>
+
+<div id="send-password" class="send-panel">
+  <form id="password-form" class="send-row" autocomplete="off">
+    <input id="password-input" class="text-input body-5" type="password" maxlength="256" placeholder="Enter password" aria-label="Password to send" />
+    <button type="submit" class="btn btn-primary button-sm">Send</button>
+  </form>
+</div>
+
+<div id="send-text" class="send-panel hidden">
+  <form id="text-form" class="send-col" autocomplete="off">
+    <textarea id="text-input" class="text-input body-5" rows="4" maxlength="10000" placeholder="Type or paste text to send" aria-label="Text to send"></textarea>
+    <button type="submit" class="btn btn-primary button-sm">Send</button>
+  </form>
+</div>
+
+<div id="send-file" class="send-panel hidden">
+  <div id="dropzone" class="dropzone" tabindex="0">
+    <input id="file-input" type="file" class="hidden" />
+    <svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+      <path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/>
+    </svg>
+    <p class="body-4">Drop any file here or click to browse</p>
+    <span class="caption-2" style="color: var(--text-secondary);">Direct transfer with no size cap and no cloud storage</span>
+  </div>
+</div>
 
             <div id="transfer-progress" class="progress-wrap hidden">
               <div class="progress-meta caption-2">
