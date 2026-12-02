@@ -441,7 +441,8 @@
       }
     });
 
-    socket.on('session-ended', ({ reason }) => {
+    socket.on('session-ended', ({ reason, roomId }) => {
+      if (roomId && currentRoomId && roomId !== currentRoomId) return;
       handleSessionEnd(`Session ${reason}.`);
     });
 

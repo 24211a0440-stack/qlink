@@ -138,11 +138,12 @@ function checkJoinRateLimit(ip) {
   return record.count <= 15;
 }
 
-function destroyRoom(roomId, reason = 'ended') {
+function destroyRoom(roomId, reason = 'ended', exceptSocketId = null) {
   const room = rooms.get(roomId);
   if (!room) return;
   clearTimeout(room.timer);
-  io.to(roomId).emit('session-ended', { reason });
+  const target = exceptSocketId ? io.to(roomId).except(exceptSocketId) : io.to(roomId);
+  target.emit('session-ended', { reason, roomId });
   io.in(roomId).socketsLeave(roomId);
   rooms.delete(roomId);
 }
@@ -163,7 +164,7 @@ io.on('connection', (socket) => {
     if (rooms.size >= MAX_ROOMS) {
       return cb({ error: 'Server busy. Please try again in a moment.' });
     }
-    if (activeRoomId) destroyRoom(activeRoomId, 'replaced');
+    if (activeRoomId) destroyRoom(activeRoomId, 'replaced', socket.id);
 
     let roomId;
     do {
@@ -227,7 +228,7 @@ io.on('connection', (socket) => {
 
   socket.on('wipe-session', () => {
     if (activeRoomId) {
-      destroyRoom(activeRoomId, 'wiped');
+      destroyRoom(activeRoomId, 'wiped', socket.id);
       activeRoomId = null;
     }
   });
