@@ -485,6 +485,7 @@
         initHostSession();
       }
     });
+  }
 
   async function initHostSession() {
     try {
