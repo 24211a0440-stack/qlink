@@ -135,6 +135,7 @@ function checkJoinRateLimit(ip) {
 function destroyRoom(roomId, reason = 'ended', exceptSocketId = null) {
   const room = rooms.get(roomId);
   if (!room) return;
+  console.log(`[room] ${roomId} destroyed: ${reason}`);
   clearTimeout(room.timer);
   const target = exceptSocketId ? io.to(roomId).except(exceptSocketId) : io.to(roomId);
   target.emit('session-ended', { reason, roomId });
@@ -177,6 +178,7 @@ io.on('connection', (socket) => {
 
       activeRoomId = roomId;
       socket.join(roomId);
+      console.log(`[room] ${roomId} created`);
       cb({ roomId, expiresInMs: SESSION_TTL_MS });
     } catch (err) {
       console.error('create-room error:', err);
@@ -198,12 +200,15 @@ io.on('connection', (socket) => {
 
       const room = rooms.get(cleanCode);
       if (!room) {
+        console.log(`[room] join failed, ${cleanCode} not found. Active rooms: ${[...rooms.keys()].join(', ') || 'none'}`);
         return cb({ error: 'Session not found or expired.' });
       }
       if (room.locked || room.guest) {
+        console.log(`[room] join failed, ${cleanCode} is locked or has a guest.`);
         return cb({ error: 'Session is already paired and locked.' });
       }
       if (room.host === socket.id) {
+        console.log(`[room] join failed, ${cleanCode} is the host.`);
         return cb({ error: 'Cannot pair a device with itself.' });
       }
 
