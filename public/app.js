@@ -461,22 +461,30 @@
       handleSessionEnd(`Session ${reason}.`);
     });
 
+       const initialParams = new URLSearchParams(window.location.search);
+    const initialRoomId = initialParams.get('s');
+    const initialKey = window.location.hash.slice(1);
+    if (initialRoomId || initialKey) {
+      history.replaceState(null, '', window.location.pathname);
+    }
+    let joinAttempted = false;
+
+    socket.on('disconnect', () => {
+      if (!initialRoomId) el.pairingStatus.textContent = 'Connection lost. Reconnecting...';
+    });
+
     socket.on('connect', () => {
-      const params = new URLSearchParams(window.location.search);
-      const joinRoomId = params.get('s');
-      const hashKey = window.location.hash.slice(1);
-
-      if (joinRoomId || hashKey) {
-        history.replaceState(null, '', window.location.pathname);
-      }
-
-      if (joinRoomId) {
-        joinExistingSession(joinRoomId, hashKey);
+      if (initialRoomId) {
+        if (joinAttempted) {
+          setJoinStatus('Connection dropped. On the other device, refresh the page and scan the new QR code.');
+          return;
+        }
+        joinAttempted = true;
+        joinExistingSession(initialRoomId, initialKey);
       } else {
         initHostSession();
       }
     });
-  }
 
   async function initHostSession() {
     try {
@@ -544,11 +552,12 @@
     }
 
     socket.emit('join-room', { roomId, deviceLabel: getDeviceLabel(), hasKey: !!aesKey }, (res) => {
-      if (res.error) {
-        document.body.classList.remove('join-mode');
+       if (res.error) {
         el.joinError.textContent = res.error;
         toast(res.error);
-        if (!currentRoomId) initHostSession();
+        if (document.body.classList.contains('join-mode')) {
+          setJoinStatus(`${res.error} On the other device, refresh the page and scan the new QR code.`);
+        }
         return;
       }
       currentRoomId = roomId.toUpperCase();
