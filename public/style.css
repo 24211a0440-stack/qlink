@@ -818,3 +818,26 @@ textarea.text-input { resize: vertical; min-height: 96px; font-family: var(--fon
   .send-row { flex-direction: column; }
   .feed-item { flex-wrap: wrap; }
 }
+/* JOIN MODE: shown on the device that scanned the QR */
+.join-connecting { display: none; }
+
+body.join-mode .nav-wrapper,
+body.join-mode .mobile-drawer,
+body.join-mode .skip-link,
+body.join-mode .hero-copy,
+body.join-mode #main-content > section:not(#top),
+body.join-mode .site-footer,
+body.join-mode .pairing-layout { display: none !important; }
+
+body.join-mode .hero-section { padding-top: var(--space-400); }
+body.join-mode .hero-visual { margin-top: 0; }
+
+body.join-mode .join-connecting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-100);
+  padding: var(--space-500) var(--space-200);
+  color: var(--text-secondary);
+  text-align: center;
+}

@@ -22,6 +22,7 @@
     progressPct: document.getElementById('progress-pct'),
     progressFill: document.getElementById('progress-fill'),
     feedList: document.getElementById('feed-list'),
+    joinStatus: document.getElementById('join-status'),
     toast: document.getElementById('toast'),
     passwordForm: document.getElementById('password-form'),
     passwordInput: document.getElementById('password-input'),
@@ -44,6 +45,12 @@
   let countdownTimer = null;
   let expiresAt = 0;
   let incomingFile = null;
+    const isJoinMode = new URLSearchParams(window.location.search).has('s');
+  if (isJoinMode) document.body.classList.add('join-mode');
+
+  function setJoinStatus(text) {
+    if (el.joinStatus) el.joinStatus.textContent = text;
+  }
 
   function toast(msg) {
     el.toast.textContent = msg;
@@ -357,6 +364,7 @@
   }
 
   function handleSessionEnd(reason) {
+    document.body.classList.remove('join-mode');
     clearInterval(countdownTimer);
     if (dc) { dc.onclose = null; dc.close(); dc = null; }
     if (pc) { pc.onconnectionstatechange = null; pc.close(); pc = null; }
@@ -505,7 +513,7 @@
     }
   }
 
-  async function joinExistingSession(roomId, hashKey) {
+    async function joinExistingSession(roomId, hashKey) {
     isHost = false;
     el.joinError.textContent = '';
 
@@ -519,9 +527,11 @@
       aesKey = null;
     }
 
-      socket.emit('join-room', { roomId, deviceLabel: getDeviceLabel(), hasKey: !!aesKey }, (res) => {
+    socket.emit('join-room', { roomId, deviceLabel: getDeviceLabel(), hasKey: !!aesKey }, (res) => {
       if (res.error) {
+        document.body.classList.remove('join-mode');
         el.joinError.textContent = res.error;
+        toast(res.error);
         if (!currentRoomId) initHostSession();
         return;
       }
@@ -529,9 +539,15 @@
       expiresAt = Date.now() + res.remainingMs;
       el.peerName.textContent = 'Host Device';
       el.pairingStatus.textContent = 'Connected. Setting up encryption...';
+      setJoinStatus('Paired. Setting up secure link...');
+
+      setTimeout(() => {
+        if (el.workspaceView.classList.contains('hidden') && document.body.classList.contains('join-mode')) {
+          setJoinStatus('Still connecting. Refresh both devices and scan again. If it keeps failing, the two networks may be blocking direct links.');
+        }
+      }, 20000);
     });
   }
-
   // Pairing Mode Switcher (Scan / Manual / Invite)
   const modeBtns = document.querySelectorAll('.mode-btn');
   const modePanels = {
